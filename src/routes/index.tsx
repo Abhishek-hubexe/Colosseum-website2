@@ -36,6 +36,7 @@ const NAV = [
   { href: "#about", label: "About" },
   { href: "#events", label: "Events" },
   { href: "/schedule", label: "Schedule" },
+  { href: "/admin", label: "Portal" },
 ];
 
 const EVENTS = [
@@ -427,8 +428,8 @@ function Colosseum() {
           </p>
           <div className="py-8 overflow-hidden">
             <h1
-              className="font-display text-imperial text-gold-gradient leading-[1.1] pb-8 px-4 flex justify-center flex-wrap gap-x-1 md:gap-x-2"
-              style={{ fontSize: "clamp(2.5rem, 12vw, 12rem)" }}
+              className="font-display font-black text-imperial text-gold-gradient leading-[1.1] pb-8 px-4 flex justify-center flex-wrap gap-x-1 md:gap-x-2"
+              style={{ fontSize: "clamp(3.5rem, 16vw, 16rem)" }}
             >
               {"COLOSSEUM".split("").map((char, i) => (
                 <motion.span

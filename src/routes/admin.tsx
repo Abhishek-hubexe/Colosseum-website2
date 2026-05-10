@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   Lock, LayoutDashboard, Users, Clock, Megaphone, 
   Settings, LogOut, Save, Plus, Trash2, Edit3, 
-  BarChart3, TrendingUp, Users2, Eye, Calendar
+  BarChart3, TrendingUp, Users2, Eye, Calendar, FileText
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -20,15 +20,63 @@ const INITIAL_DATA = {
   },
   deadline: "2026-05-15T23:59:59",
   events: [
-    { id: "royal-rumble", lead: "Alex Roman", coordinators: ["Julia C.", "Marcus A."] },
-    { id: "clash-royal", lead: "Sarah Zenith", coordinators: ["Leo K.", "Mia V."] },
-    { id: "robowars", lead: "Dr. Victor", coordinators: ["Sam R.", "Elena M."] },
+    { 
+      id: "royal-rumble", 
+      title: "ROYAL RUMBLE",
+      lead: "Alex Roman", 
+      coordinators: ["Julia C.", "Marcus A."],
+      description: "A high-octane Battle Royale where teams answer technical questions to earn points and attack rival teams. The last team standing wins the crown.",
+      teamSize: "4 Members",
+      prizePool: "₹15,000",
+      rulesContent: "All team members must be present at the venue.\nUse of internet or external tools during the technical round is prohibited.\nPoints are awarded for speed and accuracy.\nThe referee's decision is final."
+    },
+    { 
+      id: "clash-royal", 
+      title: "CLASH ROYAL",
+      lead: "Sarah Zenith", 
+      coordinators: ["Leo K.", "Mia V."],
+      description: "Teams solve technical questions to activate troop cards and deploy them against opponents in a strategic head-to-head battle.",
+      teamSize: "2-4 Members",
+      prizePool: "₹10,000",
+      rulesContent: "Each team gets 5 troop cards at the start.\nSolving easy questions unlocks common troops; hard questions unlock epic troops.\nBattles last for 15 minutes max.\nAny form of malpractice leads to immediate disqualification."
+    },
+    { 
+      id: "robowars", 
+      title: "ROBOWARS",
+      lead: "Dr. Victor", 
+      coordinators: ["Sam R.", "Elena M."],
+      description: "Construct virtual robots by selecting bodies and weapons, then battle in a 1v1 elimination bracket to outmaneuver opponents.",
+      teamSize: "1-2 Members",
+      prizePool: "₹20,000",
+      rulesContent: "Robot weight must not exceed the specified limit in the virtual garage.\nOnly one primary and one secondary weapon allowed.\nMatches are 1v1 elimination.\nDestruction of the opponent's core yields an instant win."
+    },
+    {
+      id: "frame-the-chaos",
+      title: "FRAME THE CHAOS",
+      lead: "Virgil",
+      coordinators: [],
+      description: "A 60-minute photography sprint across the campus to capture beauty, stillness, and meaning in the chaos of the festival.",
+      teamSize: "Individual",
+      prizePool: "₹5,000",
+      rulesContent: "Participants must use their own cameras/phones.\nPhotos must be unedited or minimally color-corrected.\nNo watermarks allowed.\nSubmissions must be made within the 60-minute timeframe."
+    },
+    {
+      id: "bec-got-latent",
+      title: "BEC'S GOT LATENT",
+      lead: "Ovid",
+      coordinators: [],
+      description: "An open platform for any student to showcase unique talents—singing, comedy, magic, or instrumental performance.",
+      teamSize: "1-4 Members",
+      prizePool: "₹8,000",
+      rulesContent: "Performances must not exceed 4 minutes.\nProps must be arranged by the participants.\nNo offensive or inappropriate content allowed.\nThe judging panel's decision is final."
+    }
   ],
   maintenanceMode: false,
 };
 
 function AdminPortal() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -42,11 +90,12 @@ function AdminPortal() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === "colosseum2026") {
+    // Complex credentials for enhanced security
+    if (username === "ADMIN_HUB_COLOSSEUM" && password === "X7#k9!Lm2@Rz&Qw4$Pv5uN") {
       setIsAuthenticated(true);
       setLoginError("");
     } else {
-      setLoginError("Invalid credentials");
+      setLoginError("Access Denied: Invalid Credentials");
     }
   };
 
@@ -74,6 +123,17 @@ function AdminPortal() {
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
+            <div>
+              <label className="block font-heading text-[0.6rem] text-gold/60 uppercase tracking-widest mb-2">Identity Hub</label>
+              <input 
+                type="text" 
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full bg-ash border border-gold/20 p-4 text-parchment focus:outline-none focus:border-gold transition-all"
+                placeholder="Username"
+                autoComplete="off"
+              />
+            </div>
             <div>
               <label className="block font-heading text-[0.6rem] text-gold/60 uppercase tracking-widest mb-2">Access Key</label>
               <input 
@@ -110,6 +170,7 @@ function AdminPortal() {
           <SidebarLink icon={<Users size={18} />} label="Team Leads" active={activeTab === "teams"} onClick={() => setActiveTab("teams")} />
           <SidebarLink icon={<Megaphone size={18} />} label="Announcements" active={activeTab === "announcements"} onClick={() => setActiveTab("announcements")} />
           <SidebarLink icon={<Clock size={18} />} label="Deadlines" active={activeTab === "deadlines"} onClick={() => setActiveTab("deadlines")} />
+          <SidebarLink icon={<FileText size={18} />} label="Event Content" active={activeTab === "content"} onClick={() => setActiveTab("content")} />
           <SidebarLink icon={<Settings size={18} />} label="Settings" active={activeTab === "settings"} onClick={() => setActiveTab("settings")} />
         </nav>
 
@@ -146,6 +207,7 @@ function AdminPortal() {
           >
             {activeTab === "dashboard" && <DashboardView data={adminData} />}
             {activeTab === "teams" && <TeamsView data={adminData} setData={setAdminData} />}
+            {activeTab === "content" && <EventContentView data={adminData} setData={setAdminData} />}
             {activeTab === "announcements" && <AnnouncementView data={adminData} setData={setAdminData} />}
             {activeTab === "deadlines" && <DeadlineView data={adminData} setData={setAdminData} />}
             {activeTab === "settings" && <SettingsView data={adminData} setData={setAdminData} />}
@@ -183,9 +245,9 @@ function SidebarLink({ icon, label, active, onClick }: { icon: any, label: strin
 function DashboardView({ data }: { data: any }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <StatCard icon={<Users2 className="text-cyan-500" />} label="Registrations" value="1,248" trend="+12%" />
-      <StatCard icon={<Eye className="text-pink-500" />} label="Site Visits" value="4,820" trend="+24%" />
-      <StatCard icon={<TrendingUp className="text-gold" />} label="Engagement" value="84%" trend="+5%" />
+      <StatCard icon={<Users2 className="text-cyan-500" />} label="Registrations" value="0" trend="Pending" />
+      <StatCard icon={<Eye className="text-pink-500" />} label="Site Visits" value="0" trend="Pending" />
+      <StatCard icon={<TrendingUp className="text-gold" />} label="Engagement" value="0%" trend="Pending" />
       
       <div className="md:col-span-2 bg-stone-rome/10 border border-gold/10 p-8 rounded-sm">
         <h4 className="font-display text-xl text-gold mb-6">Recent Activity</h4>
@@ -382,6 +444,71 @@ function SettingsView({ data, setData }: { data: any, setData: any }) {
           Initiate Lockdown
         </button>
       </div>
+    </div>
+  );
+}
+
+function EventContentView({ data, setData }: { data: any, setData: any }) {
+  const updateEventField = (id: string, field: string, value: string) => {
+    const newEvents = data.events.map((e: any) => e.id === id ? { ...e, [field]: value } : e);
+    setData({ ...data, events: newEvents });
+  };
+
+  return (
+    <div className="space-y-12">
+      {data.events.map((event: any) => (
+        <div key={event.id} className="bg-stone-rome/10 border border-gold/10 p-8 rounded-sm">
+          <h4 className="font-display text-2xl text-gold mb-8 uppercase tracking-widest">{event.title || event.id}</h4>
+          
+          <div className="space-y-8">
+            <div>
+              <label className="block text-[0.6rem] font-heading text-gold/60 uppercase tracking-widest mb-4">Event Description</label>
+              <textarea 
+                value={event.description || ""}
+                onChange={(e) => updateEventField(event.id, "description", e.target.value)}
+                className="w-full bg-ash border border-gold/20 p-4 text-parchment text-sm focus:outline-none focus:border-gold h-24 custom-scrollbar"
+                placeholder="Enter event description..."
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <label className="block text-[0.6rem] font-heading text-gold/60 uppercase tracking-widest mb-4">Team Size</label>
+                <input 
+                  type="text" 
+                  value={event.teamSize || ""}
+                  onChange={(e) => updateEventField(event.id, "teamSize", e.target.value)}
+                  className="w-full bg-ash border border-gold/20 p-4 text-parchment text-sm focus:outline-none focus:border-gold"
+                  placeholder="e.g. 2-4 Members"
+                />
+              </div>
+              <div>
+                <label className="block text-[0.6rem] font-heading text-gold/60 uppercase tracking-widest mb-4">Prize Pool</label>
+                <input 
+                  type="text" 
+                  value={event.prizePool || ""}
+                  onChange={(e) => updateEventField(event.id, "prizePool", e.target.value)}
+                  className="w-full bg-ash border border-gold/20 p-4 text-parchment text-sm focus:outline-none focus:border-gold"
+                  placeholder="e.g. ₹15,000"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[0.6rem] font-heading text-gold/60 uppercase tracking-widest mb-4 flex items-center justify-between">
+                <span>Official Rulebook</span>
+                <span className="text-parchment/40 normal-case tracking-normal">Enter each rule on a new line</span>
+              </label>
+              <textarea 
+                value={event.rulesContent || ""}
+                onChange={(e) => updateEventField(event.id, "rulesContent", e.target.value)}
+                className="w-full bg-ash border border-gold/20 p-4 text-parchment text-sm focus:outline-none focus:border-gold h-48 whitespace-pre-line custom-scrollbar"
+                placeholder="Rule 1...&#10;Rule 2..."
+              />
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

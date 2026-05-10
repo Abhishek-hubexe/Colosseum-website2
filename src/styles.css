@@ -196,3 +196,46 @@
   opacity: 0.03;
   pointer-events: none;
 }
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+.custom-gold-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-gold-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.custom-gold-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-gold, #D4AF37);
+  border-radius: 4px;
+}
+
+/* Increase Base Body Font */
+body {
+    font-size: 18px; /* Up from 16px */
+}
+
+/* Event Titles (e.g., ROBOWARS) */
+h1, .event-title, .event-header__title {
+    font-size: 3.5rem !important; /* Significant impact for headers */
+    letter-spacing: 0.1em !important;
+}
+
+/* Descriptions & Rulebooks */
+p, .event-description, .rulebook-list li {
+    font-size: 1.2rem !important;
+    line-height: 1.6 !important;
+}
+
+/* Metadata (Prize Pool, Team Size) */
+.metadata-value, .quick-info-item__primary {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+}
